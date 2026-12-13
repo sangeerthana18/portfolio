@@ -1,0 +1,66 @@
+:root{
+    --primary:#2563eb;
+    --dark:#1e293b;
+    --light:#f1f5f9;
+    --white:#ffffff;
+    --font:"Segoe UI",Arial,sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    margin:0;
+    font-family: var(--font);
+    background-color: var(--light);
+    color:var(--dark);
+}
+header{
+    background-color: var(--dark);
+}
+nav{
+    display: flex;
+    gap:24px;
+    padding: 16px 32px;
+}
+nav a{
+    color:var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+nav a:hover{
+    color:var(--primary)
+}
+section{
+    padding:40px 32px;
+}
+h2{
+    color:var(--primary);
+}
+#about img{
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    width: 160px;
+    height: 160px;
+}
+.project-list{
+    display: flex;
+    gap: 24px;
+}
+.project-card{
+    flex: 1;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.project-card a{
+    color: var(--primary);
+    font-weight: 600;
+}
+footer{
+    background-color: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 16px;
+}
