@@ -44,6 +44,35 @@ filterButtons.forEach(function(button){
     });
 });
 renderProjects(projects);
+const repoList=document.querySelector("#repo-list");
+const repoLoading=document.querySelector("#repo-loading");
+async function loadRepos(){
+    const response=await fetch("https://api.github.com/users/sangeerthana18/repos");
+    if(!response.ok){
+        throw new Error("Github returned status"+response.status);
+    }
+    const repos=await.response.json();
+    repos.sort(function(a,b){
+        return new Date(b.updated_at)-new Date(a.updated_at);
+    });
+    renderRepos(repos);
+    repoLoading.remove();
+}
+function renderRepos(repos){
+    const cards=repos.map(function(repo){
+        return `
+         <article class="repo-card">
+         <h3>${repo.name}</h3>
+         <p>${repo.description||"No description yet"}</p>
+         <p class="repo-meta">${repo.language||"Not specified"}.⁕${repo.stargazers_count}</p>
+         <a href="${repo.html_url}"target="_blank" rel="noopener">View on Github</a>
+         </article>
+        `;
+    });
+    repoList.innerHTML=cards.join("");
+}
+loadRepos();
+                               
            
             
 
