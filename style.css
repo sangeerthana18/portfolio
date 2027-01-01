@@ -173,7 +173,7 @@ section p a {
   border-radius: 8px;
 }
 
-/* ---------- Footer ---------- */
+
 footer {
   background-color: var(--bar);
   color: var(--bar-text);
@@ -212,4 +212,82 @@ footer p {
   .repo-list {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+
+:root {
+  --error: #b91c1c;
+  --success: #15803d;
+  --border: #64748b;
+}
+
+body.dark {
+  --error: #fca5a5;
+  --success: #86efac;
+  --border: #94a3b8;
+}
+
+#contact-form {
+  max-width: 520px;
+  margin-top: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-family: var(--font);
+  font-size: 16px;
+  background-color: var(--card);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error-message {
+  display: block;
+  color: var(--error);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.submit-btn {
+  background-color: var(--primary);
+  color: var(--bg);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-status {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.error {
+  color: var(--error);
 }

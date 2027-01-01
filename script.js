@@ -127,3 +127,69 @@ themeToggle.addEventListener("click", function () {
   applyTheme(newTheme);
   localStorage.setItem("theme", newTheme);
 });
+
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const messageInput = document.querySelector("#contact-message");
+
+function setError(input, message) {
+  document.querySelector("#" + input.id + "-error").textContent = message;
+  input.setAttribute("aria-invalid", "true");
+}
+
+function clearError(input) {
+  document.querySelector("#" + input.id + "-error").textContent = "";
+  input.removeAttribute("aria-invalid");
+}
+
+contactForm.addEventListener("submit", function (event) {
+  event.preventDefault(); // stop the page from reloading
+
+  
+  [nameInput, emailInput, messageInput].forEach(clearError);
+  formStatus.textContent = "";
+  formStatus.className = "form-status";
+
+  let firstInvalid = null;
+
+  
+  if (nameInput.value.trim() === "") {
+    setError(nameInput, "Please enter your name.");
+    firstInvalid = firstInvalid || nameInput;
+  }
+
+  
+  const emailValue = emailInput.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailValue === "") {
+    setError(emailInput, "Please enter your email address.");
+    firstInvalid = firstInvalid || emailInput;
+  } else if (!emailPattern.test(emailValue)) {
+    setError(emailInput, "Please enter a valid email address, like name@example.com.");
+    firstInvalid = firstInvalid || emailInput;
+  }
+
+  
+  const messageValue = messageInput.value.trim();
+  if (messageValue === "") {
+    setError(messageInput, "Please write a message.");
+    firstInvalid = firstInvalid || messageInput;
+  } else if (messageValue.length < 20) {
+    setError(messageInput, "Your message must be at least 20 characters. You have written " + messageValue.length + ".");
+    firstInvalid = firstInvalid || messageInput;
+  }
+
+  // If anything is wrong: show a summary, focus the first bad field, keep the typed text
+  if (firstInvalid) {
+    formStatus.textContent = "Please fix the errors above and try again.";
+    formStatus.className = "form-status error";
+    firstInvalid.focus();
+    return; 
+  }
+   
+  formStatus.textContent = "Thank you! Your message was submitted successfully.";
+  formStatus.className = "form-status success";
+  contactForm.reset();
+});
