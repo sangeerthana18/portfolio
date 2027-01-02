@@ -291,3 +291,14 @@ body.dark {
 .form-status.error {
   color: var(--error);
 }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+header a:focus-visible,
+header button:focus-visible{
+  outline-color: #fbbf24;
+}
